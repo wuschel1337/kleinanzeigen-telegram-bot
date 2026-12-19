@@ -1,0 +1,40 @@
+configuration:
+  telegram_bot_token:
+    name: Telegram-Bot-Token
+    description: Token des eigenen Bots von @BotFather.
+  allowed_user_ids:
+    name: Erlaubte Telegram-IDs
+    description: Nur diese Telegram-Benutzer dürfen den Bot nutzen. Die eigene ID nennt der Bot beim ersten Kontakt.
+  anthropic_api_key:
+    name: Anthropic-API-Schlüssel
+    description: Schlüssel aus console.anthropic.com (nicht im Claude-Abo enthalten).
+  claude_model:
+    name: Claude-Modell
+    description: API-Modellname, z. B. claude-sonnet-5-5.
+  kleinanzeigen_username:
+    name: Kleinanzeigen-E-Mail
+    description: Leer lassen, wenn nur fertige Pakete zum Selbsteinstellen gewünscht sind.
+  kleinanzeigen_password:
+    name: Kleinanzeigen-Passwort
+  contact_name:
+    name: Kontakt-Name
+  contact_zipcode:
+    name: Postleitzahl
+  contact_street:
+    name: Straße (optional)
+  contact_phone:
+    name: Telefon (optional)
+  default_shipping:
+    name: Versand
+    description: AUTO = Versand & Abholung, nur Abholung bei zu großen Artikeln (Standard). PICKUP = immer nur Abholung. SHIPPING = immer Versand & Abholung.
+  default_price_type:
+    name: Preisart
+    description: Standard für neue Entwürfe – VB (Verhandlungsbasis) oder FEST (Festpreis). Im Entwurf per Button umschaltbar.
+  background:
+    name: Bildhintergrund
+    description: Hintergrund des ersten Fotos ersetzen (white, lightgrey) oder Original lassen (off).
+  price_research:
+    name: Preisrecherche
+    description: Vergleichsangebote in der öffentlichen Kleinanzeigen-Suche lesen.
+  log_level:
+    name: Log-Level

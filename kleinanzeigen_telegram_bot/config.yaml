@@ -1,0 +1,49 @@
+name: Kleinanzeigen Telegram Bot
+version: "2026.12.22"
+slug: kleinanzeigen_telegram_bot
+description: Foto per Telegram schicken – fertige Kleinanzeige (Bild, Text, Preis) prüfen und veröffentlichen
+url: https://github.com/wuschel1337/kleinanzeigen-telegram-bot
+image: ghcr.io/wuschel1337/{arch}-kleinanzeigen-telegram-bot
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+ingress: true
+ingress_port: 6080
+panel_icon: mdi:tag-outline
+panel_title: Kleinanzeigen-Browser
+options:
+  telegram_bot_token: ""
+  allowed_user_ids: []
+  anthropic_api_key: ""
+  claude_model: claude-sonnet-5-5
+  kleinanzeigen_username: ""
+  kleinanzeigen_password: ""
+  contact_name: ""
+  contact_zipcode: ""
+  contact_street: ""
+  contact_phone: ""
+  default_shipping: AUTO
+  default_price_type: VB
+  background: white
+  price_research: true
+  log_level: info
+schema:
+  telegram_bot_token: password
+  allowed_user_ids:
+    - int
+  anthropic_api_key: password
+  claude_model: str
+  kleinanzeigen_username: str?
+  kleinanzeigen_password: password?
+  contact_name: str?
+  contact_zipcode: str?
+  contact_street: str?
+  contact_phone: str?
+  default_shipping: list(AUTO|PICKUP|SHIPPING)
+  default_price_type: list(VB|FEST)
+  background: list(white|lightgrey|off)
+  price_research: bool
+  log_level: list(debug|info|warning|error)
