@@ -1,5 +1,5 @@
 name: Kleinanzeigen Telegram Bot
-version: "2026.12.23"
+version: "2026.12.24"
 slug: kleinanzeigen_telegram_bot
 description: Foto per Telegram schicken – fertige Kleinanzeige (Bild, Text, Preis) prüfen und veröffentlichen
 url: https://github.com/wuschel1337/kleinanzeigen-telegram-bot

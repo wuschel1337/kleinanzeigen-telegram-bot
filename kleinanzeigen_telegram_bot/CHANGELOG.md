@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.24
+
+- Wartehinweise nennen die ungefähre Dauer (Entwurf 1–2 Minuten, Veröffentlichen bis zu 5 Minuten)
+- Erfolgsmeldung kommt 20 Sekunden schneller
+
 ## 2026.12.23
 
 - `/status` zeigt die Version von kleinanzeigen-bot statt des Logos

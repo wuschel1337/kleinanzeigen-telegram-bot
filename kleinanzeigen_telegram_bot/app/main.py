@@ -226,7 +226,7 @@ async def process_draft(ctx: ContextTypes.DEFAULT_TYPE, draft_id: str) -> None:
         return
     d.state = "processing"
     d.save()
-    status = await ctx.bot.send_message(d.chat_id, f"⏳ Erstelle Anzeige aus {len(d.originals)} Foto(s) …")
+    status = await ctx.bot.send_message(d.chat_id, f"⏳ Erstelle Anzeige aus {len(d.originals)} Foto(s) … das dauert etwa 1–2 Minuten.")
     t0 = time.time()
     log.info("Entwurf %s: %d Foto(s), Hinweise: %s", d.id, len(d.originals), "ja" if d.hints else "nein")
     try:
@@ -362,7 +362,7 @@ async def on_text(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
 
     d = drafts.active_for_chat(msg.chat_id, ("editing",))
     if d:
-        status = await msg.reply_text("⏳ Passe den Entwurf an …")
+        status = await msg.reply_text("⏳ Passe den Entwurf an … dauert etwa eine halbe Minute.")
         try:
             current = {k: d.ai.get(k) for k in ("title", "description", "category", "condition",
                                                  "shipping_possible", "package_size")}
@@ -449,7 +449,7 @@ async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         d.state = "publishing"
         d.save()
         await q.edit_message_reply_markup(None)
-        status = await ctx.bot.send_message(d.chat_id, "⏳ Stelle die Anzeige bei Kleinanzeigen ein … (dauert 1–3 Minuten)")
+        status = await ctx.bot.send_message(d.chat_id, "⏳ Stelle die Anzeige bei Kleinanzeigen ein … das kann bis zu 5 Minuten dauern. Du bekommst hier Bescheid, sobald sie online ist.")
         if not d.category_path:
             parent, known = submemory.options_for(d.ai.get("category", ""))
             if known:
@@ -615,7 +615,7 @@ async def ad_button(q, ctx: ContextTypes.DEFAULT_TYPE, action: str, draft_id: st
     _ad_busy.add(draft_id)
     try:
         await q.answer("Wird erledigt …")
-        await q.edit_message_text(_ad_line(d) + "\n\n⏳ Bitte warten (1–3 Minuten) …", parse_mode=ParseMode.HTML,
+        await q.edit_message_text(_ad_line(d) + "\n\n⏳ Läuft … das kann bis zu 5 Minuten dauern.", parse_mode=ParseMode.HTML,
                                   disable_web_page_preview=True)
         res = await asyncio.to_thread(adactions.ad_command, S, cmd, d.ad_id)
         if res["ok"] and cmd in ("reserve", "activate"):

@@ -33,7 +33,7 @@ SHIPPING_OPTIONS = {
 #  Kategoriepfad an: nintendo_switch_2, nintendo_switch_1, wii_u, ..."
 _FORM_RE = re.compile(r"Validierung des Anzeigenformulars fehlgeschlagen: (.+?)\.(?:\.|\s|$)")
 _SUCCESS_RE = re.compile(r"(?:ERFOLG: Anzeige mit ID|SUCCESS: ad published with ID) (\d+)")
-AFTER_SUCCESS_GRACE = 30  # kleinanzeigen-bot sometimes keeps running after the ad is online
+AFTER_SUCCESS_GRACE = 10  # kleinanzeigen-bot sometimes keeps running after the ad is online
 _SUBCAT_RE = re.compile(r"verlangt unter '([^']+)' eine weitere Auswahl\..*?an den Kategoriepfad an: ([\w ,\-]+)")
 
 _lock = threading.Lock()
