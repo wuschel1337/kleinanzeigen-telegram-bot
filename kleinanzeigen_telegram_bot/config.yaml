@@ -7,8 +7,6 @@ image: ghcr.io/wuschel1337/{arch}-kleinanzeigen-telegram-bot
 arch:
   - amd64
   - aarch64
-startup: application
-boot: auto
 init: false
 ingress: true
 ingress_port: 6080
