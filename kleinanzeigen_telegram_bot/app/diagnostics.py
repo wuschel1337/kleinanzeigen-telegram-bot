@@ -7,6 +7,7 @@ from __future__ import annotations
 import base64
 import logging
 import os
+import re
 import socket
 import subprocess
 import time
@@ -18,6 +19,16 @@ def _run(cmd: list[str], timeout: int = 10) -> str:
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         return (out.stdout or out.stderr).strip().splitlines()[0] if (out.stdout or out.stderr) else "-"
+    except Exception as e:  # noqa: BLE001
+        return f"nicht ermittelbar ({type(e).__name__})"
+
+
+def _kab_version() -> str:
+    """kleinanzeigen-bot prints an ASCII logo first; pick the "Version: …" line."""
+    try:
+        out = subprocess.run(["/opt/kleinanzeigen-bot", "--version"], capture_output=True, text=True, timeout=15)
+        m = re.search(r"Version:\s*(\S+)", (out.stdout or "") + (out.stderr or ""))
+        return m.group(1) if m else _run(["/opt/kleinanzeigen-bot", "--version"])
     except Exception as e:  # noqa: BLE001
         return f"nicht ermittelbar ({type(e).__name__})"
 
@@ -89,7 +100,7 @@ def collect(settings, version: str) -> list[str]:
     return [
         f"Add-on {version}",
         f"CPU: {_cpu()} | RAM: {_ram()}",
-        f"kleinanzeigen-bot: {_run(['/opt/kleinanzeigen-bot', '--version'])}",
+        f"kleinanzeigen-bot: {_kab_version()}",
         f"Chromium: {_run(['chromium', '--version'])}",
         f"Freistellen: {_rembg()} (Hintergrund: {s.background})",
         f"DISPLAY: {os.environ.get('DISPLAY', '-')}",

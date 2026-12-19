@@ -6,7 +6,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-VERSION = "2026.12.22"
+VERSION = "2026.12.23"
 
 OPTIONS_FILE = Path(os.environ.get("OPTIONS_FILE", "/data/options.json"))
 DATA_DIR = Path(os.environ.get("DATA_DIR", "/data"))

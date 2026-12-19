@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.23
+
+- `/status` zeigt die Version von kleinanzeigen-bot statt des Logos
+
 ## 2026.12.22
 
 Erste öffentliche Version.
