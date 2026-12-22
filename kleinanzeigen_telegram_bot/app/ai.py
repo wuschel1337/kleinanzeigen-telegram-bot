@@ -119,6 +119,12 @@ def _call(api_key: str, model: str, content: list[dict]) -> dict:
     raise RuntimeError("Claude hat keinen Entwurf geliefert")
 
 
+def ping(api_key: str, model: str) -> None:
+    """Smallest possible real request: fails if key, credit or model no longer work."""
+    anthropic.Anthropic(api_key=api_key).messages.create(
+        model=model, max_tokens=16, messages=[{"role": "user", "content": "Antworte mit ok."}])
+
+
 def _json_from_text(text: str) -> dict | None:
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end <= start:

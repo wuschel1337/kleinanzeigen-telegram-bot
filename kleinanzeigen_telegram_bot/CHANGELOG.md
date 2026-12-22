@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.25
+
+- Täglicher Funktionstest: prüft im Hintergrund Telegram, Claude (Schlüssel, Guthaben, Modell) und die Preissuche auf Kleinanzeigen. Das Ergebnis steht in Home Assistant im Sensor „Selbsttest“ (braucht MQTT). Es wird dabei nichts eingestellt und nicht angemeldet.
+
 ## 2026.12.24
 
 - Wartehinweise nennen die ungefähre Dauer (Entwurf 1–2 Minuten, Veröffentlichen bis zu 5 Minuten)

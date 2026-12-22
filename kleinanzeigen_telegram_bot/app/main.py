@@ -20,6 +20,7 @@ import drafts
 import imaging
 import pricing
 import publisher
+import selftest
 import settings as settings_mod
 import submemory
 
@@ -663,6 +664,7 @@ async def on_startup(app: Application) -> None:
             await app.bot.send_message(d.chat_id, "Ein Entwurf wurde durch einen Neustart unterbrochen – "
                                                   "bitte die Fotos noch einmal schicken.")
     app.bot_data["cleanup"] = asyncio.create_task(_cleanup_loop())  # keep a reference
+    app.bot_data["selftest"] = asyncio.create_task(selftest.loop(S, app.bot.get_me, friendly_error))
     log.info("Kleinanzeigen-Bot %s gestartet", settings_mod.VERSION)
 
 
